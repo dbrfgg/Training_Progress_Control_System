@@ -1,0 +1,18 @@
+digraph {
+	nodesep=.25 rankdir=TB ranksep=.55
+	node [fillcolor="#f1f4f9" shape=record style=filled]
+	APIController [label="{APIController|plan()\lworkout()\lprogress()\lexport()\l}"]
+	AccessService [label="{AccessService|client()\l}"]
+	WorkoutService [label="{WorkoutService|validate()\l}"]
+	ProgressService [label="{ProgressService|calculate()\l}"]
+	DataAccess [label="{DataAccess|add()\lget()\lfind()\lchange()\l}"]
+	SQLAlchemy [label="{SQLAlchemy|MetaData\lTable\lConnection\l}"]
+	APIController -> AccessService [arrowhead=open style=dashed]
+	APIController -> WorkoutService [arrowhead=open style=dashed]
+	APIController -> ProgressService [arrowhead=open style=dashed]
+	APIController -> DataAccess [arrowhead=open style=dashed]
+	DataAccess -> SQLAlchemy [arrowhead=open style=dashed]
+	bgcolor=white dpi=180 fontname="DejaVu Sans" pad=0.14
+	node [color="#43546a" fontname="DejaVu Sans" fontsize=11]
+	edge [arrowsize=.65 color="#506079" fontname="DejaVu Sans" fontsize=9]
+}

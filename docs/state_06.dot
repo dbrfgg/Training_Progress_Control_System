@@ -1,0 +1,23 @@
+digraph {
+	nodesep=.42 rankdir=TB ranksep=.30
+	node [fillcolor="#f1f4f9" margin=".16,.09" shape=box style="rounded,filled"]
+	start [label="" fillcolor="#26394b" fixedsize=true height=.17 shape=circle style=filled width=.17]
+	end [label="" fillcolor="#26394b" fixedsize=true height=.19 shape=doublecircle style=filled width=.19]
+	start -> n0
+	n0 [label="Проверить полномочия"]
+	n1 [label="Сформировать выборку"]
+	n2 [label="Выбрать режим просмотра / экспорта"]
+	n3 [label="Сформировать файл / представление"]
+	n4 [label="Вернуть результат"]
+	bad [label="Отказать в операции" fillcolor="#fff1e0"]
+	n0 -> bad [label="[Нет прав]"]
+	n0 -> n1 [label="[иначе]"]
+	n1 -> n2 [label=""]
+	n2 -> n3 [label=""]
+	n3 -> n4 [label=""]
+	n4 -> end
+	bad -> end
+	bgcolor=white dpi=180 fontname="DejaVu Sans" pad=0.14
+	node [color="#43546a" fontname="DejaVu Sans" fontsize=11]
+	edge [arrowsize=.65 color="#506079" fontname="DejaVu Sans" fontsize=9]
+}
